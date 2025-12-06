@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amigo Secreto - Sistema Premium</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px;
+    }
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+      max-width: 400px;
+      text-align: center;
+    }
+    select, button {
+      padding: 12px;
+      margin: 12px;
+      font-size: 18px;
+      width: 90%;
+      border-radius: 10px;
+      border: 1px solid #555;
+    }
+    button {
+      background: #ff7d55;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+    #resultado {
+      margin-top: 20px; 
+      font-size: 22px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎁 Amigo Secreto - Fotografia</h1>
+
+  <div class="card">
+    <p>Selecione seu nome:</p>
+    <select id="participante"></select>
+    <button onclick="sortear()">🔍 Revelar Amigo Secreto</button>
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    const nomes = [
+      "Arnaldo","José Gabriel","Brendo","Robson","Bárbara","João Gabriel","Kauan","Abraão","Gabriel Supervisor",
+      "Mariana","Stephanie","Lucas","Letícia","Ericlepton","Taliane","Karine","Henrique","Oliveira","Vitor","Rafinha Gerente"
+    ];
+
+    const select = document.getElementById('participante');
+
+    nomes.forEach(n => {
+      const opt = document.createElement('option');
+      opt.value = n; opt.textContent = n;
+      select.appendChild(opt);
+    });
+
+    function gerarPareamento() {
+      let destinos = [...nomes];
+      let valido = false;
+      while (!valido) {
+        destinos = destinos.sort(() => Math.random() - 0.5);
+        valido = true;
+        for (let i = 0; i < nomes.length; i++) {
+          if (nomes[i] === destinos[i]) {
+            valido = false;
+            break;
+          }
+        }
+      }
+      return destinos;
+    }
+
+    const destinos = gerarPareamento();
+    const sorteados = {};
+
+    function sortear() {
+      const participante = select.value;
+
+      if (sorteados[participante]) {
+        document.getElementById('resultado').innerText = "Você já realizou seu sorteio!";
+        return;
+      }
+
+      const indice = nomes.indexOf(participante);
+      const escolhido = destinos[indice];
+      sorteados[participante] = true;
+
+      document.getElementById('resultado').innerText = `🎉 Você tirou: ${escolhido}`;
+    }
+  </script>
+</body>
+</html>
